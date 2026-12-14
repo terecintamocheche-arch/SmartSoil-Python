@@ -23,8 +23,8 @@ class Farm:
         return self._soil_readings
 
     def add_soil_reading(self, reading):
-        self._soil_readings.append(reading)
+        if reading not in self._soil_readings:
+            self._soil_readings.append(reading)
 
     def __str__(self):
         return f"{self.farm_name} - {self.location}"
- 
