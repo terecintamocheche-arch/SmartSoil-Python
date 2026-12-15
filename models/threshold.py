@@ -2,7 +2,6 @@
 class Threshold:
     def __init__(
         self,
-        threshold_id,
         crop,
         soil_type,
         field_capacity,
@@ -10,7 +9,6 @@ class Threshold:
         management_allowable_depletion,
         threshold
     ):
-        self._threshold_id = threshold_id
         self._crop = crop
         self._soil_type = soil_type
         self._field_capacity = field_capacity
@@ -18,13 +16,8 @@ class Threshold:
         self._management_allowable_depletion = management_allowable_depletion
         self._threshold = threshold
 
-        # Connect this threshold to its crop and soil type
         crop.add_threshold(self)
         soil_type.add_threshold(self)
-
-    @property
-    def threshold_id(self):
-        return self._threshold_id
 
     @property
     def crop(self):
@@ -51,7 +44,4 @@ class Threshold:
         return self._threshold
 
     def __str__(self):
-        return (
-            f"{self.crop.crop_name} - {self.soil_type.soil_name}: "
-            f"{self.threshold}%"
-        )
+        return f"{self.crop} - {self.soil_type}: {self.threshold}%"
