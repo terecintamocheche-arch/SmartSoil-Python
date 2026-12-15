@@ -1,16 +1,23 @@
 
-class Measurement:
-    def __init__(self, measurement_id, date_recorded):
-        self._measurement_id = measurement_id
-        self._date_recorded = date_recorded
+from datetime import datetime
 
-    @property
-    def measurement_id(self):
-        return self._measurement_id
+
+class Measurement:
+    def __init__(self, date_recorded):
+        self.date_recorded = date_recorded
 
     @property
     def date_recorded(self):
         return self._date_recorded
 
+    @date_recorded.setter
+    def date_recorded(self, value):
+        try:
+            datetime.strptime(value, "%Y-%m-%d")
+        except (ValueError, TypeError):
+            raise ValueError("Date must be in YYYY-MM-DD format.")
+
+        self._date_recorded = value
+
     def __str__(self):
-        return f"Measurement {self.measurement_id} recorded on {self.date_recorded}"
+        return f"Measurement recorded on {self.date_recorded}"
