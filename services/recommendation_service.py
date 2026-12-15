@@ -6,33 +6,35 @@ class RecommendationService:
 
     def get_recommendation(self, crop_name, soil_name, moisture_level):
 
-        # Check whether the crop exists
+        if not isinstance(moisture_level, (int, float)) or isinstance(moisture_level, bool):
+            raise ValueError("Moisture must be a number.")
+
+        if not 0 <= moisture_level <= 100:
+            raise ValueError("Moisture must be between 0 and 100.")
+
+        crop_name = crop_name.strip().lower()
+        soil_name = soil_name.strip().lower()
+
         if crop_name not in self.smartsoil_service.crops:
             raise ValueError("Crop not found.")
 
-        # Check whether the soil type exists
-        if soil_name not in self.smartsoil_service.soil_types:
-            raise ValueError("Soil type not found.")
-
-        # Find the correct crop-soil threshold
         crop = self.smartsoil_service.crops[crop_name]
 
         for threshold in crop.thresholds:
+
             if threshold.soil_type.soil_name == soil_name:
 
-                required_moisture = threshold.threshold
-
-                if moisture_level < required_moisture:
+                if moisture_level < threshold.threshold:
                     return (
-                        f"Moisture is below the threshold. "
-                        f"Consider irrigation. "
-                        f"Required threshold: {required_moisture}%."
+                        "Moisture is below the threshold. "
+                        "Consider irrigation. "
+                        f"Threshold: {threshold.threshold}%."
                     )
 
                 return (
-                    f"Soil moisture is at or above the threshold. "
-                    f"No irrigation trigger based on this reading. "
-                    f"Threshold: {required_moisture}%."
+                    "Moisture is at or above the threshold. "
+                    "No irrigation trigger based on this reading. "
+                    f"Threshold: {threshold.threshold}%."
                 )
 
         raise ValueError("No threshold found for this crop and soil combination.")
