@@ -1,3 +1,4 @@
+
 import json
 import os
 
@@ -5,6 +6,7 @@ import os
 class DataManager:
 
     def save_data(self, filename, data):
+        os.makedirs("data", exist_ok=True)
         file_path = os.path.join("data", filename)
 
         with open(file_path, "w") as file:
@@ -23,6 +25,6 @@ class DataManager:
         data = self.load_data("thresholds.json")
 
         if data is None:
-            return []
+            raise FileNotFoundError("Thresholds file was not found.")
 
         return data["records"]
